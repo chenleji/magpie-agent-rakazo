@@ -1,0 +1,26 @@
+{
+  "name": "magpie-agent-rakazo",
+  "version": "0.1.0",
+  "description": "Rakazo (self-hosted) as a magpie agent: pick magpie's models for Rakazo's default chat model and local model list, applied to its Docker stack",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": ["index.mjs", "rakazo.agent.js", "roles", "README.md"],
+  "keywords": ["magpie", "magpie-agent", "magpie-plugin", "rakazo", "llm-gateway"],
+  "license": "MIT",
+  "magpie": {
+    "agent": "./rakazo.agent.js",
+    "name": "Rakazo",
+    "summary": {
+      "en": "Switch Rakazo's models from magpie and apply them to its Docker stack.",
+      "zh": "在 magpie 里配置和切换 Rakazo 的模型，并自动应用到 Docker 栈。"
+    },
+    "options": {
+      "autoApply": true,
+      "dir": "~/rakazo",
+      "composeFile": "docker-compose.images.yml",
+      "envFile": ".env",
+      "services": ["api", "worker"],
+      "debounceMs": 3000
+    }
+  }
+}
